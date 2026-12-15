@@ -1,4 +1,4 @@
-export const dynamic = "force-dynamic";
+export const revalidate = 604800;
 import { ImageResponse } from "next/og";
 import { OGLayout } from "@/meta/og/OGLayout";
 

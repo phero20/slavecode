@@ -1,4 +1,4 @@
-export const dynamic = "force-dynamic";
+export const revalidate = 604800;
 
 import React, { Suspense } from "react";
 import { getCachedProject } from "@/meta/projects/dynamic";
