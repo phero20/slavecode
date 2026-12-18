@@ -1,0 +1,101 @@
+name: Deploy Web to Oracle VM
+
+on:
+  push:
+    branches:
+      - prod-deploy
+    paths:
+      - "web/**"
+      - "infra/web.Dockerfile"
+      - ".dockerignore"
+      - ".github/workflows/deploy-web-oracle.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE_NAME: ghcr.io/${{ github.repository_owner }}/slavecode-web
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push web Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./infra/web.Dockerfile
+          platforms: linux/amd64 # Matches Oracle VM.Standard.E2.1.Micro (use linux/arm64 if A1.Flex)
+          push: true
+          tags: ${{ env.IMAGE_NAME }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          build-args: |
+            NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_API_URL }}
+            NEXT_PUBLIC_ARENA_WS_URL=${{ secrets.NEXT_PUBLIC_ARENA_WS_URL }}
+            NEXT_PUBLIC_APP_URL=${{ secrets.NEXT_PUBLIC_APP_URL }}
+            NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
+            NEXT_PUBLIC_CLERK_SIGN_IN_URL=/auth/login
+            NEXT_PUBLIC_CLERK_SIGN_UP_URL=/auth/register
+            NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL=/dashboard
+            NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL=/dashboard
+            NEXT_PUBLIC_GA_ID=${{ secrets.NEXT_PUBLIC_GA_ID }}
+            NEXT_PUBLIC_TLDRAW_LICENSE_KEY=${{ secrets.NEXT_PUBLIC_TLDRAW_LICENSE_KEY }}
+
+      - name: Deploy container on Oracle VM
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.ORACLE_HOST }}
+          username: ${{ secrets.ORACLE_USER }}
+          key: ${{ secrets.ORACLE_SSH_KEY }}
+          script: |
+            set -e
+            echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+            docker pull ${{ env.IMAGE_NAME }}:latest
+
+            cat << 'ENVEOF' > ~/web.env
+            NODE_ENV=production
+            NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_API_URL }}
+            NEXT_PUBLIC_ARENA_WS_URL=${{ secrets.NEXT_PUBLIC_ARENA_WS_URL }}
+            NEXT_PUBLIC_APP_URL=${{ secrets.NEXT_PUBLIC_APP_URL }}
+            NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
+            CLERK_SECRET_KEY=${{ secrets.CLERK_SECRET_KEY }}
+            NEXT_PUBLIC_CLERK_SIGN_IN_URL=/auth/login
+            NEXT_PUBLIC_CLERK_SIGN_UP_URL=/auth/register
+            NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL=/dashboard
+            NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL=/dashboard
+            NEXT_PUBLIC_GA_ID=${{ secrets.NEXT_PUBLIC_GA_ID }}
+            NEXT_PUBLIC_TLDRAW_LICENSE_KEY=${{ secrets.NEXT_PUBLIC_TLDRAW_LICENSE_KEY }}
+            ENVEOF
+            chmod 600 ~/web.env
+
+            docker stop slavecode-web 2>/dev/null || true
+            docker rm slavecode-web 2>/dev/null || true
+
+            docker run -d \
+              --name slavecode-web \
+              --restart unless-stopped \
+              --memory=750m \
+              --memory-swap=1536m \
+              -p 127.0.0.1:3000:3000 \
+              --env-file ~/web.env \
+              ${{ env.IMAGE_NAME }}:latest
+
+            docker image prune -f
+            docker ps --filter name=slavecode-web

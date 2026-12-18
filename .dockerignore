@@ -1,5 +1,11 @@
 node_modules/
 */node_modules/
+.next/
+*/.next/
+.open-next/
+*/.open-next/
+.wrangler/
+*/.wrangler/
 .git/
 .github/
 docs/
@@ -7,8 +13,10 @@ infra/
 testings/
 scratch/
 *.md
+*.tsbuildinfo
+*/*.tsbuildinfo
 .env
-api/.env
-arena/.env
-web/.env
+.env.*
+*/.env
+*/.env.*
 docker-compose.yml

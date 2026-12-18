@@ -1,10 +1,16 @@
+import path from "path";
 import { withSentryConfig } from "@sentry/nextjs";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
   output: "standalone",
+  outputFileTracingRoot: __dirname,
+  turbopack: {
+    root: __dirname,
+  },
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
