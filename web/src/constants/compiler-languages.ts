@@ -16,7 +16,7 @@ export interface CompilerLangConfig {
 
 export const COMPILER_LANGUAGES: CompilerLangConfig[] = [
   {
-    id: "cpython-3.12.7",
+    id: "cpython-3.15.2",
     name: "Python",
     monacoLang: "python",
     defaultCode: 'print("Hello, World!")',
@@ -75,7 +75,7 @@ export const COMPILER_LANGUAGES: CompilerLangConfig[] = [
       'using System;\nConsole.WriteLine("Hello, World!");',
   },
   {
-    id: "go-1.23.2",
+    id: "go-1.23.12",
     name: "Go",
     monacoLang: "go",
     defaultCode:

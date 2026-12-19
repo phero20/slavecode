@@ -50,14 +50,14 @@ export function useCompilerFiles() {
         
         let targetLang = language;
         const fileName = file.name;
-        if (fileName.endsWith(".py")) targetLang = "cpython-3.12.7";
+        if (fileName.endsWith(".py")) targetLang = "cpython-3.15.2";
         else if (fileName.endsWith(".js")) targetLang = "nodejs-20.17.0";
         else if (fileName.endsWith(".ts")) targetLang = "typescript-5.6.2";
         else if (fileName.endsWith(".java")) targetLang = "openjdk-jdk-21+35";
         else if (fileName.endsWith(".c")) targetLang = "gcc-13.2.0-c";
         else if (fileName.endsWith(".cpp")) targetLang = "gcc-13.2.0";
         else if (fileName.endsWith(".cs")) targetLang = "dotnetcore-8.0.402";
-        else if (fileName.endsWith(".go")) targetLang = "go-1.23.2";
+        else if (fileName.endsWith(".go")) targetLang = "go-1.23.12";
         else if (fileName.endsWith(".swift")) targetLang = "swift-5.10.1";
         else if (fileName.endsWith(".rs")) targetLang = "rust-1.82.0";
         else if (fileName.endsWith(".rb")) targetLang = "ruby-3.3.11";

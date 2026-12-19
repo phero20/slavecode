@@ -5,6 +5,8 @@ import { getUpcomingContests } from "@/services/queries/contest.queries";
 import { ContestLogo } from "@/components/contests/ContestLogo";
 import { ErrorDisplay } from "@/components/shared/StatusState";
 
+export const revalidate = 300;
+
 export default async function ContestHubPage() {
   let contests = [];
 

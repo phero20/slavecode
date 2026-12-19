@@ -16,7 +16,7 @@ export function useTaxonomyTreeQuery(initialData?: any) {
     queryKey: ["taxonomy-tree"],
     queryFn: getTaxonomyTree,
     staleTime: 1000 * 60 * 30, // 30 minutes cache for static tree
-    initialData,
+    initialData: Array.isArray(initialData) && initialData.length > 0 ? initialData : undefined,
   });
 }
 

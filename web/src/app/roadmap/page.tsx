@@ -2,7 +2,7 @@ import { RoadmapClient } from "@/components/roadmap/RoadmapClient";
 import { getTaxonomyTree } from "@/services/queries/taxonomy.queries";
 import type { CategoryTreeNode } from "@/types/taxonomy";
 
-
+export const revalidate = 300;
 
 export default async function RoadmapPage() {
   let initialTreeData: CategoryTreeNode[] = [];
