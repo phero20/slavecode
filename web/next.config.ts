@@ -2,12 +2,14 @@ import path from "path";
 import { withSentryConfig } from "@sentry/nextjs";
 import type { NextConfig } from "next";
 
+const monorepoRoot = path.join(__dirname, "..");
+
 const nextConfig: NextConfig = {
   /* config options here */
   output: "standalone",
-  outputFileTracingRoot: __dirname,
+  outputFileTracingRoot: monorepoRoot,
   turbopack: {
-    root: __dirname,
+    root: monorepoRoot,
   },
   images: {
     unoptimized: true,
