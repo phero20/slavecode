@@ -22,10 +22,8 @@ export class ClistService {
       throw new Error("CLIST API configuration missing");
     }
 
-    // Example URL: https://clist.by/api/v1/contest/?username=YOUR_USERNAME&api_key=YOUR_API_KEY&limit=10&order_by=-start
+    // CLIST requires ApiKey header auth (query-param auth returns 401)
     const url = new URL(`${this.baseUrl}/contest/`);
-    url.searchParams.append("username", this.username);
-    url.searchParams.append("api_key", this.apiKey);
     url.searchParams.append("limit", limit.toString());
     url.searchParams.append("offset", offset.toString());
     
@@ -40,7 +38,11 @@ export class ClistService {
 
     try {
       logger.info({ url: url.origin + url.pathname, limit, offset }, "Fetching contests from CLIST");
-      const response = await fetch(url.toString());
+      const response = await fetch(url.toString(), {
+        headers: {
+          Authorization: `ApiKey ${this.username}:${this.apiKey}`,
+        },
+      });
       
       if (!response.ok) {
         const errorText = await response.text();
