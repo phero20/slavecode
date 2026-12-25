@@ -36,6 +36,20 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
+      - name: Wake up backend API before prerendering
+        env:
+          API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
+        run: |
+          if [ -z "$API_URL" ]; then exit 0; fi
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS --max-time 15 "${API_URL%/}/health" >/dev/null; then
+              echo "Backend API is awake."
+              break
+            fi
+            echo "Waiting for backend API to wake up (attempt $i/6)..."
+            sleep 10
+          done
+
       - name: Build and push web Docker image
         uses: docker/build-push-action@v6
         with:

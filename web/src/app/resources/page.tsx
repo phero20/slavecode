@@ -1,4 +1,4 @@
-export const revalidate = 86400; // Cache roadmaps list for 24 hours
+export const revalidate = 300; // Cache roadmaps list for 5 minutes
 
 import { Suspense } from "react";
 import { getRoadmaps, getCategories } from "@/services/queries/resource.queries";

@@ -1,4 +1,4 @@
-export const revalidate = 3600; // Cache listing for 1 hour
+export const revalidate = 300; // Cache listing for 5 minutes
 
 import { Suspense } from "react";
 import { Container } from "@/components/shared/Container";

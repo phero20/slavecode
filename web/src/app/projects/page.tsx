@@ -1,4 +1,4 @@
-export const revalidate = 86400; // Cache projects list for 24 hours
+export const revalidate = 300; // Cache projects list for 5 minutes
 
 import { Suspense } from "react";
 import {
