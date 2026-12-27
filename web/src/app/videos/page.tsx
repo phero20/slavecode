@@ -1,4 +1,4 @@
-export const revalidate = 300; // Revalidate playlists every 5 minutes
+export const revalidate = 60; // Revalidate HTML every 60 seconds (API is cached 12h in Redis)
 
 import { Suspense } from "react";
 import {

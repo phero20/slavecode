@@ -25,11 +25,12 @@ export function useYoutubePlaylistsQuery(initialData?: YoutubePlaylist[]) {
   return useQuery({
     queryKey: youtubeQueryKeys.playlists(),
     queryFn: getYoutubePlaylists,
-    staleTime: 1000 * 60 * 30, // 30 minutes (backend caches 12h in Redis)
+    staleTime: 0, // Backend caches 12h in Redis — always sync instantly after admin cache clear
     initialData:
       Array.isArray(initialData) && initialData.length > 0
         ? initialData
         : undefined,
+    initialDataUpdatedAt: 0,
   });
 }
 
@@ -44,8 +45,9 @@ export function useYoutubePlaylistDetailQuery(
     queryKey: youtubeQueryKeys.playlistDetail(playlistId ?? ""),
     queryFn: () => getYoutubePlaylistDetail(playlistId!),
     enabled: !!playlistId,
-    staleTime: 1000 * 60 * 30, // 30 minutes (backend caches 12h in Redis)
+    staleTime: 0, // Backend caches 12h in Redis — always sync instantly after admin cache clear
     initialData:
       initialData && initialData.videos.length > 0 ? initialData : undefined,
+    initialDataUpdatedAt: 0,
   });
 }
