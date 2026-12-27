@@ -38,6 +38,8 @@ import { registerRoadmapResourceAdminRoutes } from "./resources/roadmap-resource
 import { registerRoadmapProjectAdminRoutes } from "./resources/roadmap-project.admin.routes";
 import { registerUploadRoutes } from "./common/upload.routes";
 import { registerVoteRoutes } from "./votes/vote.routes";
+import { registerYoutubeRoutes } from "./videos/youtube.routes";
+import { registerYoutubeAdminRoutes } from "./videos/youtube.admin.routes";
 
 import { healthRoutes } from "./system/health.routes";
 import { registerCacheAdminRoutes } from "./system/cache.admin.routes";
@@ -83,6 +85,7 @@ export const registerRoutes = (app: Hono<AppEnv>) => {
     roadmapProjectAdminController,
     uploadController,
     voteController,
+    youtubeController,
     authMiddleware,
     authorizationMiddleware,
     rateLimitMiddleware,
@@ -303,6 +306,16 @@ export const registerRoutes = (app: Hono<AppEnv>) => {
   registerVoteRoutes(v1, {
     voteController,
     authMiddleware,
+  });
+
+  registerYoutubeRoutes(v1, {
+    youtubeController,
+  });
+
+  registerYoutubeAdminRoutes(v1, {
+    youtubeController,
+    authMiddleware,
+    authorizationMiddleware,
   });
  
   registerCacheAdminRoutes(v1, {

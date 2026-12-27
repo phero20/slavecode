@@ -50,6 +50,7 @@ import { RoadmapResourceAdminController } from "../../controllers/resources/road
 import { RoadmapProjectAdminController } from "../../controllers/resources/roadmap-project.admin.controller";
 import { UploadController } from "../../controllers/common/upload.controller";
 import { VoteController } from "../../controllers/votes/vote.controller";
+import { YoutubeController } from "../../controllers/videos/youtube.controller";
 
 /**
  * Controller and Middleware layer registrations.
@@ -106,4 +107,5 @@ export const controllersRegistry = {
   roadmapProjectAdminController: asClass(RoadmapProjectAdminController).singleton(),
   uploadController: asClass(UploadController).singleton(),
   voteController: asClass(VoteController).singleton(),
+  youtubeController: asClass(YoutubeController).singleton(),
 };

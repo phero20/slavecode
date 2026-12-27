@@ -35,4 +35,9 @@ export const cacheService = {
   syncContests: async (): Promise<void> => {
     await apiClient.post("/admin/contests/sync");
   },
+
+  clearYoutubeCache: async (): Promise<{ clearedKeys: number }> => {
+    const { data } = await apiClient.post("/admin/videos/cache/clear");
+    return data.data || data;
+  },
 };

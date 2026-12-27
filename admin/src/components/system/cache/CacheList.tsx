@@ -80,7 +80,8 @@ export function CacheList({ onView, activeId }: CacheListProps) {
     useDeleteKey, 
     useFlushCache,
     useSyncLeaderboard,
-    useSyncContests
+    useSyncContests,
+    useClearYoutubeCache,
   } = useCacheAdmin();
   
   const { data, isLoading, isError, error, refetch, isFetching } = useGetCacheKeys({
@@ -92,6 +93,7 @@ export function CacheList({ onView, activeId }: CacheListProps) {
   const { mutate: flushCache, isPending: isFlushing } = useFlushCache();
   const { mutate: syncLeaderboard, isPending: isSyncingLeaderboard } = useSyncLeaderboard();
   const { mutate: syncContests, isPending: isSyncingContests } = useSyncContests();
+  const { mutate: clearYoutubeCache, isPending: isClearingYoutube } = useClearYoutubeCache();
 
   const handleFlushConfirm = () => {
     flushCache(undefined, {
@@ -245,6 +247,26 @@ export function CacheList({ onView, activeId }: CacheListProps) {
               {isSyncingContests ? "Syncing..." : "Sync Contests"}
             </Button>
           </div>
+
+          <Button
+            variant="outline"
+            className="w-full"
+            onClick={() => clearYoutubeCache()}
+            disabled={isClearingYoutube}
+          >
+            {isClearingYoutube ? (
+              <RefreshCw className="w-4 h-4 animate-spin" />
+            ) : (
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className="w-4 h-4 shrink-0 fill-red-500"
+              >
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+            )}
+            {isClearingYoutube ? "Clearing..." : "Clear YT Cache"}
+          </Button>
           
           <form onSubmit={handleSearch} className="w-full">
             <div className="relative w-full">

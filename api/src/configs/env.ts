@@ -92,6 +92,10 @@ interface EnvConfig {
   // LeetCode API
   leetcodeApiUrl?: string;
 
+  // YouTube Data API v3
+  youtubeApiKey?: string;
+  youtubeChannelId?: string;
+
   // Logging
   logLevel: string;
   logPretty: boolean;
@@ -155,6 +159,10 @@ export const config: EnvConfig = {
 
   // LeetCode API
   leetcodeApiUrl: Bun.env.LEETCODE_API_URL,
+
+  // YouTube Data API v3
+  youtubeApiKey: Bun.env.YOUTUBE_API_KEY,
+  youtubeChannelId: Bun.env.YOUTUBE_CHANNEL_ID,
 
   // Logging
   logLevel: Bun.env.LOG_LEVEL || "info",

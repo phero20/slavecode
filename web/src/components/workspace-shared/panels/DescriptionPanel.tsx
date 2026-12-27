@@ -41,6 +41,8 @@ import { useWorkspaceSync } from "@/hooks/workspace/use-workspace-sync";
 import { useUser } from "@clerk/nextjs";
 import { useUserSolvedProblemsQuery } from "@/hooks/queries/use-problem.queries";
 import { useSolvedExercisesQuery } from "@/hooks/queries/use-academy.queries";
+import { YoutubeLinkButton } from "@/components/shared/YoutubeLinkButton";
+import { YOUTUBE_PLAYLISTS } from "@/constants/youtube";
 
 const difficultyColor: Record<Problem["difficulty"], string> = {
   Easy: "text-difficulty-easy border-difficulty-easy bg-difficulty-easy",
@@ -198,58 +200,68 @@ export const DescriptionPanel = React.memo(
                         )}
                         {problem.title}
                       </h1>
-                      <div className="flex flex-col flex-wrap lg:flex-row gap-1 items-center justify-center">
-                        {
-                          mode == "exercise" && problem.difficulty ? (
-                            <Badge
-                              variant="outline"
-                              className={cn(
-                                "border-none text-[10px] font-black uppercase tracking-widest",
-                                difficultyColor["Medium"],
-                              )}
-                            >
-                              Level {problem.difficulty}
-                            </Badge>
-                          ) : (<Badge
-                            variant="outline"
-                            className={cn(
-                              "border-none text-[10px] font-black uppercase tracking-widest",
-                              difficultyColor[problem.difficulty],
-                            )}
-                          >
-                            {problem.difficulty}
-                          </Badge>
-                          )
-                        }
-                        <TooltipProvider>
-                          <Tooltip>
-                            <TooltipTrigger asChild>
+                      <div className="flex flex-col items-end gap-1.5 shrink-0">
+                        <div className="flex flex-col flex-wrap lg:flex-row gap-1 items-center justify-center">
+                          {
+                            mode == "exercise" && problem.difficulty ? (
                               <Badge
                                 variant="outline"
                                 className={cn(
-                                  "border-none text-[10px] font-black uppercase tracking-widest cursor-pointer",
-                                  isSolved && "text-difficulty-easy"
+                                  "border-none text-[10px] font-black uppercase tracking-widest",
+                                  difficultyColor["Medium"],
                                 )}
                               >
-                                {
-                                  mode == "exercise" ? (
-                                    "10 Points"
-                                  ) : (
-                                    problem.difficulty == 'Easy' ? "10 Points" : problem.difficulty == 'Medium' ? "30 Points" : problem.difficulty == 'Hard' ? "50 Points" : "10 Points"
-                                  )
-                                }
-                                {isSolved && <CheckCircle2 className="ml-1 h-3 w-3 inline-block" />}
+                                Level {problem.difficulty}
                               </Badge>
-                            </TooltipTrigger>
+                            ) : (<Badge
+                              variant="outline"
+                              className={cn(
+                                "border-none text-[10px] font-black uppercase tracking-widest",
+                                difficultyColor[problem.difficulty],
+                              )}
+                            >
+                              {problem.difficulty}
+                            </Badge>
+                            )
+                          }
+                          <TooltipProvider>
+                            <Tooltip>
+                              <TooltipTrigger asChild>
+                                <Badge
+                                  variant="outline"
+                                  className={cn(
+                                    "border-none text-[10px] font-black uppercase tracking-widest cursor-pointer",
+                                    isSolved && "text-difficulty-easy"
+                                  )}
+                                >
+                                  {
+                                    mode == "exercise" ? (
+                                      "10 Points"
+                                    ) : (
+                                      problem.difficulty == 'Easy' ? "10 Points" : problem.difficulty == 'Medium' ? "30 Points" : problem.difficulty == 'Hard' ? "50 Points" : "10 Points"
+                                    )
+                                  }
+                                  {isSolved && <CheckCircle2 className="ml-1 h-3 w-3 inline-block" />}
+                                </Badge>
+                              </TooltipTrigger>
 
-                            <TooltipContent side="top">
-                              {isSolved ? <p>Already solved and earned {mode === "exercise" ? "10" : problem.difficulty === "Hard" ? "50" : problem.difficulty === "Medium" ? "30" : "10"} points.</p> :
-                                <p>Solve this problem to earned {mode === "exercise" ? "10" : problem.difficulty === "Hard" ? "50" : problem.difficulty === "Medium" ? "30" : "10"} points.</p>
-                              }
+                              <TooltipContent side="top">
+                                {isSolved ? <p>Already solved and earned {mode === "exercise" ? "10" : problem.difficulty === "Hard" ? "50" : problem.difficulty === "Medium" ? "30" : "10"} points.</p> :
+                                  <p>Solve this problem to earned {mode === "exercise" ? "10" : problem.difficulty === "Hard" ? "50" : problem.difficulty === "Medium" ? "30" : "10"} points.</p>
+                                }
 
-                            </TooltipContent>
-                          </Tooltip>
-                        </TooltipProvider>
+                              </TooltipContent>
+                            </Tooltip>
+                          </TooltipProvider>
+                        </div>
+
+                        {(
+                          <YoutubeLinkButton
+                            href={`/videos?playlist=${YOUTUBE_PLAYLISTS.DSA}`}
+                            label="Watch DSA Videos"
+                            className="w-auto h-7 px-2.5 text-[11px]"
+                          />
+                        )}
                       </div>
 
 

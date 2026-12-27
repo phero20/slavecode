@@ -117,4 +117,5 @@ Interactive architecture diagrams and tutorials.
 
 - **`/report-bug`**: Feedback and issue submission form.
 - **`/roadmap`**: Interactive DSA & Algorithm Roadmap for structured coding interview prep.
+- **`/videos`**: Auto-synced YouTube playlists and videos hub (supports `?playlist=<id>&v=<videoId>` deep linking) with a vertical snap-scroll player and description drawer.
 - **`/privacy` / `/terms`**: Legal compliance pages.

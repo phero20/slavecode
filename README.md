@@ -71,6 +71,11 @@ Bridge the gap between algorithmic theory and real-world software engineering. E
 
 ---
 
+### 🎬 Videos — [slavecode.codes/videos](https://slavecode.codes/videos)
+Learn visually with clear breakdowns and step-by-step walkthroughs organized into playlists right inside SlaveCode. Browse topics from a structured sidebar, search within any playlist, and watch in a distraction-free video player with shareable links and full descriptions — all synced from the official **[CodeSphere YouTube channel](https://www.youtube.com/@codesphere6)**.
+
+---
+
 ### 🏗️ System Design — [slavecode.codes/systemdesign](https://slavecode.codes/systemdesign)
 Master system design through structured, in-depth learning tracks covering **56 essential topics** designed for deliberate practice. Topics span core infrastructure concepts including: Databases, Load Balancers, Caches, CDNs, Microservices, Message Queues, API Gateways, and Blob Storage. Each topic is paired with an interactive whiteboard workspace (powered by Tldraw) where you can sketch architecture diagrams, generate visual system maps from code, and chat with an AI assistant to deepen your understanding.
 

@@ -65,6 +65,7 @@ import { VoteService } from "../../services/votes/vote.service";
 import { ResourceAdminService } from "../../services/resources/resource.admin.service";
 import { RoadmapResourceAdminService } from "../../services/resources/roadmap-resource.admin.service";
 import { RoadmapProjectAdminService } from "../../services/resources/roadmap-project.admin.service";
+import { YoutubeService } from "../../services/videos/youtube.service";
 // --- Caches (Decorators) ---
 import { ProblemCache } from "../../cache/problems/problem.cache";
 import { ProblemTestCache } from "../../cache/problems/problem-test.cache";
@@ -84,6 +85,7 @@ import { CompanyCache } from "../../cache/company/company.cache";
 import { ResourceCache } from "../../cache/resources/resource.cache";
 import { RoadmapProjectCache } from "../../cache/resources/roadmap-project.cache";
 import { RoadmapResourceCache } from "../../cache/resources/roadmap-resource.cache";
+import { YoutubeCache } from "../../cache/videos/youtube.cache";
 
 /**
  * Service layer registrations.
@@ -232,4 +234,6 @@ export const servicesRegistry = {
   roadmapResourceAdminService: asClass(RoadmapResourceAdminService).singleton(),
   roadmapProjectAdminService: asClass(RoadmapProjectAdminService).singleton(),
   voteService: asClass(VoteService).singleton(),
+  youtubeCache: asClass(YoutubeCache).singleton(),
+  youtubeService: asClass(YoutubeService).singleton(),
 };

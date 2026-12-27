@@ -11,6 +11,8 @@ import { cn } from "@/lib/utils";
 import { useSystemDesignTopicsQuery } from "@/hooks/queries/use-system-design.queries";
 import { QueryGuard } from "@/components/shared/QueryGuard";
 import { LearnSidebarSkeleton } from "@/components/skeletons/SystemDesignLearnSkeletons";
+import { YoutubeLinkButton } from "@/components/shared/YoutubeLinkButton";
+import { YOUTUBE_PLAYLISTS } from "@/constants/youtube";
 
 const TopicsList = ({ isMobile }: { isMobile?: boolean }) => {
   const pathname = usePathname();
@@ -83,15 +85,21 @@ export const LearnMobileHeader = () => {
         </SheetTrigger>
         <SheetContent
           side="right"
-          className="w-full p-0 top-20! h-[calc(100vh-5rem)]!"
+          className="w-full p-0 top-20! h-[calc(100vh-5rem)]! flex flex-col"
           overlayClass="!top-20"
         >
-          <SheetHeader className="p-4 border-b border-border/40 bg-muted/20 text-left">
+          <SheetHeader className="p-4 border-b border-border/40 bg-muted/20 text-left shrink-0">
             <SheetTitle className="text-sm font-bold">Topics</SheetTitle>
           </SheetHeader>
-          <ScrollArea className="h-[calc(100vh-80px-4rem)]">
+          <ScrollArea className="flex-1 min-h-0">
             <TopicsList isMobile />
           </ScrollArea>
+          <div className="shrink-0 border-t border-border/40 p-3">
+            <YoutubeLinkButton
+              href={`/videos?playlist=${YOUTUBE_PLAYLISTS.SYSTEM_DESIGN}`}
+              label="Watch System Design Vidoes"
+            />
+          </div>
         </SheetContent>
       </Sheet>
     </div>
@@ -113,6 +121,12 @@ export const LearnDesktopSidebar = () => {
         </div>
         <div className="flex-1 overflow-y-auto">
           <TopicsList />
+        </div>
+        <div className="shrink-0 border-t border-border/40 p-3">
+          <YoutubeLinkButton
+            href={`/videos?playlist=${YOUTUBE_PLAYLISTS.SYSTEM_DESIGN}`}
+            label="Watch System Design Videos"
+          />
         </div>
       </div>
     </aside>

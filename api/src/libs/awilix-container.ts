@@ -57,6 +57,9 @@ import { type Judge0Service } from "../services/judge/judge0.service";
 import { type WandboxService } from "../services/judge/wandbox.service";
 import { type CompilerService } from "../services/compiler/compiler.service";
 import { type ClistService } from "../services/contest/clist.service";
+import { type IYoutubeService } from "../services/videos/youtube.service";
+import { type YoutubeCache } from "../cache/videos/youtube.cache";
+import { type YoutubeController } from "../controllers/videos/youtube.controller";
 import { type ContestService } from "../services/contest/contest.service";
 import { type ContestAdminService } from "../services/contest/contest.admin.service";
 import { type TaxonomyService } from "../services/taxonomy/taxonomy.service";
@@ -305,6 +308,7 @@ export interface ICradle {
   roadmapResourceAdminService: IRoadmapResourceAdminService;
   roadmapProjectAdminService: IRoadmapProjectAdminService;
   voteService: IVoteService;
+  youtubeService: IYoutubeService;
 
   // Raw Services
   rawProblemService: ProblemService;
@@ -352,6 +356,7 @@ export interface ICradle {
   resourceCache: ResourceCache;
   roadmapProjectCache: RoadmapProjectCache;
   roadmapResourceCache: RoadmapResourceCache;
+  youtubeCache: YoutubeCache;
 
   // Controllers
   authController: AuthController;
@@ -390,6 +395,7 @@ export interface ICradle {
   roadmapProjectAdminController: RoadmapProjectAdminController;
   uploadController: UploadController;
   voteController: VoteController;
+  youtubeController: YoutubeController;
 
   // Third Party
   clerkClient: ReturnType<typeof createClerkClient>;

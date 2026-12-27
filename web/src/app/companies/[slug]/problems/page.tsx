@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { CompanyLogoWithFallback } from "@/components/companies/CompanyLogoWithFallback";
 import { ErrorDisplay } from "@/components/shared/StatusState";
+import { YoutubeLinkButton } from "@/components/shared/YoutubeLinkButton";
+import { YOUTUBE_PLAYLISTS } from "@/constants/youtube";
 import CompanyProblemsSkeleton from "./CompanyProblemsSkeleton";
 
 export { generateCompanyMetadata as generateMetadata } from "@/meta/companies/dynamic";
@@ -66,18 +68,25 @@ async function CompanyProblemsData({ paramsPromise }: { paramsPromise: Promise<{
       <Link href="/companies">
         <Button size="sm"><ArrowLeft /> Companies</Button>
       </Link>
-      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 pb-6 border-b border-border/40">
-        <div className="flex h-20 w-20 shrink-0 items-center justify-center">
-          <CompanyLogoWithFallback imageUrl={company?.imageUrl} name={company?.name || "Company"} />
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-border/40">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center">
+            <CompanyLogoWithFallback imageUrl={company?.imageUrl} name={company?.name || "Company"} />
+          </div>
+          <div className="space-y-1">
+            <h1 className="text-3xl font-bold tracking-tight text-foreground">
+              {company ? company.name : "Company"} Problems
+            </h1>
+            <p className="text-muted-foreground">
+              Master the most frequently asked interview questions for this company.
+            </p>
+          </div>
         </div>
-        <div className="space-y-1">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            {company ? company.name : "Company"} Problems
-          </h1>
-          <p className="text-muted-foreground">
-            Master the most frequently asked interview questions for this company.
-          </p>
-        </div>
+        <YoutubeLinkButton
+          href={`/videos?playlist=${YOUTUBE_PLAYLISTS.DSA}`}
+          label="Watch DSA Shorts"
+          className="w-auto shrink-0"
+        />
       </div>
 
       {/* Problem Table */}

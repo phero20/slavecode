@@ -10,6 +10,7 @@ import ResourcesHome from "./resources/ResourcesHome";
 import ProjectsHomeSection from "./projects/ProjectsHomeSection";
 import { CompaniesHomeSection } from "./companies/CompaniesHomeSection";
 import SystemdesignHome from "./systemdesign/SystemdesignHome";
+import VideosHomeSection from "./videos/VideosHomeSection";
 import ArenaHome from "./Arena/ArenaHome";
 import ContestsHome from "./contests/ContestsHome";
 import { CTASection } from "./CTASection";
@@ -49,6 +50,10 @@ export const HomeContent = () => {
         {/* 2.58 — Hands-on Projects */}
         <section id="projects">
           <ProjectsHomeSection />
+        </section>
+        {/* 2.8 — Visual DSA & System Design Shorts */}
+        <section id="videos">
+          <VideosHomeSection />
         </section>
 
         {/* 2.6 — Companies Section */}

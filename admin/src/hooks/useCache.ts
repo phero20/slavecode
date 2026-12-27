@@ -80,6 +80,28 @@ export const useCacheAdmin = () => {
     });
   };
 
+  const useClearYoutubeCache = () => {
+    return useMutation({
+      mutationFn: cacheService.clearYoutubeCache,
+      onSuccess: (res) => {
+        const count = res?.clearedKeys ?? 0;
+        toast.success(
+          count > 0
+            ? `Cleared ${count} YouTube cache ${count === 1 ? "key" : "keys"}`
+            : "YouTube cache is already empty"
+        );
+        queryClient.invalidateQueries({ queryKey: ["cache"] });
+      },
+      onError: (error: any) => {
+        toast.error(
+          error?.response?.data?.error?.message ||
+            error?.response?.data?.error ||
+            "Failed to clear YouTube cache"
+        );
+      },
+    });
+  };
+
   return {
     useGetCacheKeys,
     useGetKeyDetails,
@@ -87,5 +109,6 @@ export const useCacheAdmin = () => {
     useFlushCache,
     useSyncLeaderboard,
     useSyncContests,
+    useClearYoutubeCache,
   };
 };

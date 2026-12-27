@@ -15,6 +15,7 @@ import {
   GraduationCap,
   Building2,
   FolderGit2,
+  PlayCircle,
 } from "lucide-react";
 
 import { motion } from "framer-motion";
@@ -62,6 +63,7 @@ export const navSections: NavSection[] = [
     items: [
       { name: "Roadmaps", href: "/resources", icon: Building2 },
       { name: "Projects", href: "/projects", icon: FolderGit2 },
+      { name: "Videos", href: "/videos", icon: PlayCircle },
     ],
   },
   {

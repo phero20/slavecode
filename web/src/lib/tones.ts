@@ -34,3 +34,14 @@ export const tones = [
   },
 ];
 
+export const youtubeTone = {
+  accent: 'text-red-500',
+  hoverAccent: 'group-hover:text-red-500',
+  chipBg: 'bg-muted/60',
+  chipBorder: 'border-border',
+  hoverBorder: 'hover:border-red-500/60',
+  hoverBg: 'hover:bg-red-500/25',
+  ring: 'hover:ring-red-500/40',
+  fill: '#ff0000',
+};
+

@@ -38,6 +38,9 @@ export interface CategorySidebarProps<T extends CategoryItem = CategoryItem> {
   idPrefix?: string;
   skeletonCount?: number;
   isMobile?: boolean;
+  leading?: React.ReactNode;
+  trailing?: React.ReactNode;
+  footer?: React.ReactNode;
 }
 
 /**
@@ -113,6 +116,7 @@ export function CategoryDesktopSidebar<T extends CategoryItem = CategoryItem>({
   onRetry,
   idPrefix = "category",
   skeletonCount = 16,
+  footer,
 }: Omit<CategorySidebarProps<T>, "isMobile">) {
   const [search, setSearch] = useState("");
 
@@ -205,6 +209,12 @@ export function CategoryDesktopSidebar<T extends CategoryItem = CategoryItem>({
             />
           </QueryGuard>
         </div>
+
+        {footer && (
+          <div className="shrink-0 border-t border-border/40 p-3">
+            {footer}
+          </div>
+        )}
       </div>
     </aside>
   );
@@ -225,6 +235,9 @@ export function CategoryMobileHeader<T extends CategoryItem = CategoryItem>({
   onRetry,
   idPrefix = "category",
   skeletonCount = 16,
+  leading,
+  trailing,
+  footer,
 }: Omit<CategorySidebarProps<T>, "isMobile">) {
   const [search, setSearch] = useState("");
 
@@ -246,12 +259,15 @@ export function CategoryMobileHeader<T extends CategoryItem = CategoryItem>({
       className="lg:hidden fixed top-0 left-0 right-0 z-40 flex items-center justify-between border-b border-border/40 bg-background p-4 pt-20"
     >
       <div className="flex items-center gap-2 truncate">
+        {leading}
         <span className="font-bold text-sm tracking-tight text-foreground truncate">
           {activeLabel}
         </span>
       </div>
 
-      <Sheet>
+      <div className="flex items-center gap-2 shrink-0">
+        {trailing}
+        <Sheet>
         <SheetTrigger asChild>
           <div
             id={`${idPrefix}-mobile-drawer-trigger`}
@@ -345,8 +361,15 @@ export function CategoryMobileHeader<T extends CategoryItem = CategoryItem>({
               />
             </QueryGuard>
           </ScrollArea>
+
+          {footer && (
+            <div className="shrink-0 border-t border-border/40 p-3">
+              {footer}
+            </div>
+          )}
         </SheetContent>
       </Sheet>
+      </div>
     </div>
   );
 }

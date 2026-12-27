@@ -24,6 +24,8 @@ import { RoadmapSidebar } from "./RoadmapSidebar";
 import { cn } from "@/lib/utils";
 import { ButtonGroup, ButtonGroupSeparator } from "../ui/button-group";
 import Link from "next/link";
+import { YoutubeLinkButton } from "@/components/shared/YoutubeLinkButton";
+import { YOUTUBE_PLAYLISTS } from "@/constants/youtube";
 import { Card, CardContent } from "../ui/card";
 
 const nodeTypes = {
@@ -582,6 +584,12 @@ const RoadmapCanvas = ({ data, onNodeClick }: RoadmapCanvasProps) => {
                   }}
                 />
               </div>
+
+              <YoutubeLinkButton
+                href={`/videos?playlist=${YOUTUBE_PLAYLISTS.DSA}`}
+                label="Watch DSA Videos"
+                className="mt-1.5 pointer-events-auto"
+              />
             </CardContent>
           </Card>
         </Panel>

@@ -6,6 +6,8 @@ import type { ProblemFiltersProps } from "@/types/component.types";
 import { ButtonGroup } from "../ui/button-group";
 import type { Problem } from "@/types/api";
 import { Search } from "lucide-react";
+import { YoutubeLinkButton } from "@/components/shared/YoutubeLinkButton";
+import { YOUTUBE_PLAYLISTS } from "@/constants/youtube";
 
 export type DifficultyFilter = "All" | Problem["difficulty"];
 
@@ -35,8 +37,16 @@ export const ProblemFilters: React.FC<ProblemFiltersProps> = ({
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
+        <div className="flex flex-col gap-2 items-start md:items-end">
+          {!isSelectPage && (
+            <YoutubeLinkButton
+              href={`/videos?playlist=${YOUTUBE_PLAYLISTS.DSA}`}
+              label="Watch DSA Shorts"
+              className="w-auto h-8 px-3 text-xs"
+            />
+          )}
           <div className="flex items-center gap-2">
+            
             <ButtonGroup>
               {(["All", "Easy", "Medium", "Hard"] as DifficultyFilter[]).map(
                 (d) => (
@@ -53,6 +63,7 @@ export const ProblemFilters: React.FC<ProblemFiltersProps> = ({
               )}
             </ButtonGroup>
           </div>
+          
         </div>
       </div>
 

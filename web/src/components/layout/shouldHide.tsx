@@ -17,6 +17,7 @@ export const shouldHidefooter = (pathname: string) => {
         pathname.startsWith("/roadmap") ||
         pathname.startsWith("/resources") ||
          pathname.startsWith("/projects") ||
+         pathname.startsWith("/videos") ||
         /^\/systemdesign\/workspace\/[^/]+\/diagram\//.test(pathname) ||
         /^\/systemdesign\/learn\/[^/]+\/diagram\//.test(pathname) ||
         /\/academy\/tracks\/[^/]+\/exercises\/[^/]+/.test(pathname);
