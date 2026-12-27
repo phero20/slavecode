@@ -52,9 +52,9 @@ export const VideosHomeSection = () => {
                 things click.
               </p>
               <p>
-                Every playlist stays organized and playable right inside
-                SlaveCode so you can watch, switch topics, and jump straight
-                into practice.
+                New videos are uploaded daily across all topics — every playlist
+                stays organized and playable right inside SlaveCode so you can
+                watch, switch topics, and jump straight into practice.
               </p>
             </div>
 

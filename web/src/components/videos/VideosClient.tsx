@@ -194,6 +194,9 @@ export function VideosClient({
                   <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
                     {activePlaylist?.title || "Videos"}
                   </h1>
+                  <p className="text-xs text-muted-foreground">
+                    New videos uploaded daily across all topics.
+                  </p>
                   {/* <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                     {isSearching
                       ? `Found ${filteredVideos.length} ${
